@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Auto Media | Cinematic Street Documentation</title>
+    <meta name="description" content="Professional urban documentary platform featuring cinematic street footage and automotive culture">
+    <meta name="theme-color" content="#0a0a0f">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'urban-black': '#0a0a0f',
+                        'urban-navy': '#0f172a',
+                        'urban-red': '#dc2626',
+                        'urban-blue': '#2563eb',
+                        'neon-red': '#ff0022',
+                        'neon-blue': '#0066ff',
+                        'asphalt': '#1a1a1a',
+                        'fog': 'rgba(255,255,255,0.05)'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'light-sweep': 'lightSweep 8s linear infinite',
+                        'fog-move': 'fogMove 20s linear infinite',
+                        'smoke-drift': 'smokeDrift 25s linear infinite',
+                        'light-flicker': 'lightFlicker 3s ease-in-out infinite',
+                        'camera-shake': 'cameraShake 0.5s ease-in-out',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'ripple': 'ripple 0.6s linear',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    backgroundImage: {
+                        'police-gradient': 'linear-gradient(90deg, rgba(220, 38, 38, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%)',
+                        'neon-glow': 'radial-gradient(circle at center, rgba(255, 0, 34, 0.3) 0%, transparent 70%)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes lightSweep {
+            0% { transform: translateX(-100%) skewX(-15deg); opacity: 0.3; }
+            50% { opacity: 0.5; }
+            100% { transform: translateX(200%) skewX(-15deg); opacity: 0.3; }
+        }
+        
+        @keyframes fogMove {
+            0% { transform: translateY(0) translateX(0); opacity: 0.1; }
+            50% { transform: translateY(-20px) translateX(10px); opacity: 0.2; }
+            100% { transform: translateY(0) translateX(0); opacity: 0.1; }
+        }
+        
+        @keyframes smokeDrift {
+            0% { transform: translateX(0) translateY(0); opacity: 0.05; }
+            33% { transform: translateX(30px) translateY(-10px); opacity: 0.1; }
+            66% { transform: translateX(-20px) translateY(5px); opacity: 0.07; }
+            100% { transform: translateX(0) translateY(0); opacity: 0.05; }
+        }
+        
+        @keyframes lightFlicker {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes cameraShake {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-1px) translateY(-1px); }
+            20%, 40%, 60%, 80% { transform: translateX(1px) translateY(1px); }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 0, 34, 0.5), 0 0 20px rgba(255, 0, 34, 0.3); }
+            50% { text-shadow: 0 0 15px rgba(255, 0, 34, 0.7), 0 0 30px rgba(255, 0, 34, 0.5); }
+        }
+        
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #dc2626, #2563eb);
+            border-radius: 4px;
+        }
+        
+        /* Selection color */
+        ::selection {
+            background: rgba(220, 38, 38, 0.3);
+            color: white;
+        }
+        
+        /* Wet asphalt reflection effect */
+        .wet-reflection {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wet-reflection::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.05) 10%, 
+                transparent 20%,
+                rgba(255, 255, 255, 0.03) 40%,
+                transparent 60%,
+                rgba(255, 255, 255, 0.02) 80%,
+                transparent 100%);
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        
+        /* Magnetic button effect */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Parallax effect */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Blur reveal on scroll */
+        .blur-reveal {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .blur-reveal.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+        
+        /* Video card hover effect */
+        .video-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .video-card:hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(220, 38, 38, 0.2), rgba(37, 99, 235, 0.2));
+            z-index: 1;
+            animation: lightFlicker 2s infinite;
+        }
+        
+        /* Modal animations */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+        
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .modal-exit {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        
+        .modal-exit-active {
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-urban-black text-white font-inter overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 z-0 overflow-hidden">
+        <!-- Blurred city background -->
+        <div class="absolute inset-0 bg-[url('https://www.spot.uz/media/img/2025/09/zTWGBS17579627659554_l.jpg')] bg-cover bg-center blur-md opacity-20 parallax-bg"></div>
+        
+        <!-- Moving fog layers -->
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-fog to-transparent animate-fog-move"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-fog to-transparent animate-smoke-drift" style="animation-delay: -5s;"></div>
+        
+        <!-- Light flicker effect -->
+        <div class="absolute inset-0 bg-gradient-to-br from-neon-red/5 via-transparent to-neon-blue/5 animate-light-flicker"></div>
+        
+        <!-- Red and blue light sweep -->
+        <div class="absolute top-0 left-0 w-full h-1/2 bg-police-gradient animate-light-sweep"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-police-gradient animate-light-sweep" style="animation-delay: -4s;"></div>
+        
+        <!-- Particle effect -->
+        <div class="absolute inset-0" id="particles-container"></div>
+    </div>
+    
+
+    <!-- Main Content -->
+    <div class="relative z-10">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-urban-black/90 backdrop-blur-md border-b border-gray-800">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-neon-red to-neon-blue rounded-lg flex items-center justify-center">
+                            <i class="fas fa-video text-white text-lg"></i>
+                        </div>
+                        <span class="font-orbitron text-xl font-bold bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent">
+                            O P E R . U Z
+                        </span>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-white transition-colors duration-300 font-medium hover:scale-105 transform">
+                            <span class="relative group">
+                                Home
+                                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-red to-neon-blue group-hover:w-full transition-all duration-300"></span>
+                            </span>
+                        </a>
+                        <a href="#videos" class="text-gray-300 hover:text-white transition-colors duration-300 font-medium hover:scale-105 transform">
+                            <span class="relative group">
+                                Videos
+                                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-red to-neon-blue group-hover:w-full transition-all duration-300"></span>
+                            </span>
+                        </a>
+                        <a href="#submit" class="text-gray-300 hover:text-white transition-colors duration-300 font-medium hover:scale-105 transform">
+                            <span class="relative group">
+                                Submit
+                                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-red to-neon-blue group-hover:w-full transition-all duration-300"></span>
+                            </span>
+                        </a>
+                        <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300 font-medium hover:scale-105 transform">
+                            <span class="relative group">
+                                About
+                                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-red to-neon-blue group-hover:w-full transition-all duration-300"></span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden text-gray-300 hover:text-white transition-colors duration-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <div class="container mx-auto px-4 py-20 text-center">
+                <!-- Animated light overlay -->
+                <div class="absolute inset-0 bg-police-gradient animate-light-sweep opacity-20"></div>
+                
+                <!-- Hero content -->
+                <div class="relative z-10">
+                    <h1 class="font-orbitron text-5xl md:text-7xl lg:text-8xl font-bold mb-6 animate-pulse-glow">
+                        <span class="bg-gradient-to-r from-neon-red via-white to-neon-blue bg-clip-text text-transparent">
+                            O P E R . U Z
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto font-light">
+                        Qonuniy kotta bollar haqida kino sifatida hujjatlashtirilgan videolarni tomosha qiling. Har bir video shahar hayotining haqiqiy va kino sifatida hujjatlashtirilgan tasvirlarini taqdim etadi, va biz har doim xavfsizlikni birinchi o'ringa qo'yamiz.
+                       <br> <span class="text-neon-red font-medium">Adrenalin. Videolar.</span>
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+                        <button class="magnetic-btn px-8 py-4 bg-gradient-to-r from-neon-red to-neon-blue rounded-lg font-semibold text-lg hover:shadow-2xl hover:shadow-neon-red/30 transition-all duration-300 relative overflow-hidden group">
+                            <span class="relative z-10">Hozir Ko'rish</span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-neon-blue to-neon-red opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </button>
+                        
+                        <button class="magnetic-btn px-8 py-4 bg-transparent border-2 border-gray-700 rounded-lg font-semibold text-lg hover:border-neon-blue hover:text-neon-blue transition-all duration-300 relative overflow-hidden group">
+                            <span class="relative z-10">Hujjatlarni Ko'rish</span>
+                            <div class="absolute inset-0 bg-neon-blue/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Scroll indicator -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float">
+                    <div class="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center">
+                        <div class="w-1 h-3 bg-gradient-to-b from-neon-red to-neon-blue rounded-full mt-2 animate-bounce"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wet asphalt reflection -->
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-urban-black to-transparent wet-reflection"></div>
+        </section>
+
+        <!-- Video Section -->
+        <section id="videos" class="py-20 relative">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 blur-reveal">
+                    <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">
+                        <span class="bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent">
+                           Videos
+                        </span>
+                    </h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                        Ko'chadaki kotta bollar haqida kino sifatida hujjatlashtirilgan videolarni tomosha qiling. Har bir video shahar hayotining haqiqiy va kino sifatida hujjatlashtirilgan tasvirlarini taqdim etadi, va biz har doim xavfsizlikni birinchi o'ringa qo'yamiz.
+                    </p>
+                </div>
+                
+                <!-- Video Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Video Card 1 -->
+                    <div class="video-card bg-urban-navy/80 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-neon-red/50 transition-all duration-300 cursor-pointer blur-reveal">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.spot.uz/media/img/2025/09/zTWGBS17579627659554_l.jpg" alt="Night street racing documentary" class="w-full h-48 object-cover" loading="lazy">
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-play mr-2 text-neon-red"></i>24:18
+                            </div>
+                        </div><!-- VIDEO MODAL -->
+<div id="videoModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50">
+    
+    <div class="relative w-11/12 md:w-3/4 lg:w-1/2">
+        
+        <!-- Close button -->
+        <button onclick="closeVideo()" 
+            class="absolute -top-10 right-0 text-white text-3xl hover:text-red-500">
+            &times;
+        </button>
+
+        <video id="modalVideo" controls class="w-full rounded-lg">
+            <source src="Screen Recording 2026-02-11 171937.mp4" type="video/mp4">
+        </video>
+
+    </div>
+</div>
+
+                        <div class="p-6">
+                            <h3 class="font-orbitron text-xl font-bold mb-2">Kechki Bulvar</h3>
+                            <p class="text-gray-400 text-sm mb-4">Kotta bolla uchin maxsus tayyorlandi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neon-blue text-sm">
+                                    <i class="fas fa-eye mr-1"></i> 42.5K views
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    2 weeks ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Card 2 -->
+                    <div class="video-card bg-urban-navy/80 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-neon-blue/50 transition-all duration-300 cursor-pointer blur-reveal" style="animation-delay: 0.1s;">
+                        <div class="relative overflow-hidden">
+                            <img src="https://car24.uz/wp-content/uploads/2024/01/4a4a27f468ef5856e02e30a3f4e123b6e7d620a3.jpg" alt="Urban exploration at dawn" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-play mr-2 text-neon-blue"></i>18:42
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-orbitron text-xl font-bold mb-2">Jentra kechki Toshnetda</h3>
+                            <p class="text-gray-400 text-sm mb-4">Toshkentlu bratlar uchin maxsus tayyorlandi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neon-blue text-sm">
+                                    <i class="fas fa-eye mr-1"></i> 31.2K views
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    1 month ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Card 3 -->
+                    <div class="video-card bg-urban-navy/80 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-neon-red/50 transition-all duration-300 cursor-pointer blur-reveal" style="animation-delay: 0.2s;">
+                        <div class="relative overflow-hidden">
+                            <img src="https://i.gaw.to/vehicles/photos/40/31/403169-2023-chevrolet-equinox.jpg?1024x640" alt="NYC street life documentary" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-play mr-2 text-neon-red"></i>32:15
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-orbitron text-xl font-bold mb-2">Uquinox qorni kotta bratlar</h3>
+                            <p class="text-gray-400 text-sm mb-4">Qorni kotta bratlar uchun maxsus tayyorlandi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neon-blue text-sm">
+                                    <i class="fas fa-eye mr-1"></i> 58.7K views
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    3 days ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Card 4 -->
+                    <div class="video-card bg-urban-navy/80 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-neon-blue/50 transition-all duration-300 cursor-pointer blur-reveal" style="animation-delay: 0.3s;">
+                        <div class="relative overflow-hidden">
+                            <img src="https://orientrentcar.uz/wp-content/uploads/2023/12/62-es.jpg" alt="London urban automotive" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-play mr-2 text-neon-blue"></i>27:33
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-orbitron text-xl font-bold mb-2">Soqqasi bor bratlar shotta</h3>
+                            <p class="text-gray-400 text-sm mb-4">Soqqasi bor bratlar uchun maxsus tayyorlandi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neon-blue text-sm">
+                                    <i class="fas fa-eye mr-1"></i> 25.4K views
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    2 weeks ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Card 5 -->
+                    <div class="video-card bg-urban-navy/80 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-neon-red/50 transition-all duration-300 cursor-pointer blur-reveal" style="animation-delay: 0.4s;">
+                        <div class="relative overflow-hidden">
+                            <img src="https://cdn-uz.kursiv.media/wp-content/uploads/2025/08/photo_2025-08-21_14-58-15-1024x626.jpg" alt="Dubai supercar culture" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-play mr-2 text-neon-red"></i>21:47
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-orbitron text-xl font-bold mb-2">Maydachudani yomon kuradigan bratlar</h3>
+                            <p class="text-gray-400 text-sm mb-4">Maydachudani yomon kuradigan bratlar uchun maxsus tayyorlandi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neon-blue text-sm">
+                                    <i class="fas fa-eye mr-1"></i> 37.9K views
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    1 week ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Card 6 -->
+                    <div class="video-card bg-urban-navy/80 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-neon-blue/50 transition-all duration-300 cursor-pointer blur-reveal" style="animation-delay: 0.5s;">
+                        <div class="relative overflow-hidden">
+                            <img src="https://i.ytimg.com/vi/QlvTfBEhZPA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBh_I7lF2LnCh08hpBgLeQLzmecxw" alt="Tokyo drift culture" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-play mr-2 text-neon-blue"></i>29:52
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-orbitron text-xl font-bold mb-2">Tayota Land Cruiser shotta bratishkalar</h3>
+                            <p class="text-gray-400 text-sm mb-4">Tayota Land Cruiserchi bratishkalar uchun maxsus tayyorlandi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neon-blue text-sm">
+                                    <i class="fas fa-eye mr-1"></i> 45.1K views
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    3 days ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="text-center mt-12 blur-reveal" style="animation-delay: 0.6s;">
+                    <button class="magnetic-btn px-8 py-3 bg-transparent border-2 border-gray-700 rounded-lg font-semibold hover:border-neon-red hover:text-neon-red transition-all duration-300 group relative overflow-hidden">
+                        <span class="relative z-10">
+                            <i class="fas fa-sync-alt mr-2"></i>Qaytadan yuklash
+                        </span>
+                        <div class="absolute inset-0 bg-neon-red/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submission Section -->
+        <section id="submit" class="py-20 relative">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto bg-urban-navy/60 backdrop-blur-md rounded-2xl border border-gray-800 p-8 md:p-12 shadow-2xl shadow-black/50 blur-reveal">
+                    <div class="text-center mb-10">
+                        <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">
+                            <span class="bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent">
+                                Xabar yoki video yuborish
+                            </span>
+                        </h2>
+                        <p class="text-gray-400 text-lg">
+                            Oper videolarni yuboring biz saytda chop etamiz
+                        </p>
+                    </div>
+                    
+                    <form id="submission-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Name Field -->
+                            <div class="relative">
+                                <label class="block text-gray-300 mb-2 font-medium">
+                                    <i class="fas fa-user mr-2 text-neon-red"></i>Ismingiz
+                                </label>
+                                <input 
+                                    type="text" 
+                                    name="name"
+                                    required
+                                    class="w-full px-4 py-3 bg-black/40 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-red focus:ring-2 focus:ring-neon-red/30 transition-all duration-300 text-white placeholder-gray-500"
+                                    placeholder="Ismingizni kiriting"
+                                >
+                            </div>
+                            
+                            <!-- Email Field -->
+                            <div class="relative">
+                                <label class="block text-gray-300 mb-2 font-medium">
+                                    <i class="fas fa-envelope mr-2 text-neon-blue"></i>Email Addresingiz
+                                </label>
+                                <input 
+                                    type="email" 
+                                    name="email"
+                                    required
+                                    class="w-full px-4 py-3 bg-black/40 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/30 transition-all duration-300 text-white placeholder-gray-500"
+                                    placeholder="emailingiz@email.com"
+                                >
+                            </div>
+                        </div>
+                        
+                        <!-- Video Link Field -->
+                        <div class="relative">
+                            <label class="block text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-link mr-2 text-neon-red"></i>Videodan Link
+                            </label>
+                            <input 
+                                type="url" 
+                                name="video_link"
+                                required
+                                class="w-full px-4 py-3 bg-black/40 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-red focus:ring-2 focus:ring-neon-red/30 transition-all duration-300 text-white placeholder-gray-500"
+                                placeholder="https://youtube.com/your-video or direct download link"
+                            >
+                        </div>
+                        
+                        <!-- Message Field -->
+                        <div class="relative">
+                            <label class="block text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-comment-alt mr-2 text-neon-blue"></i>Qo'shimcha ma'lumot
+                            </label>
+                            <textarea 
+                                name="message"
+                                rows="4"
+                                required
+                                class="w-full px-4 py-3 bg-black/40 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/30 transition-all duration-300 text-white placeholder-gray-500 resize-none"
+                                placeholder="Qo'shimcha ma'lumot yoki izohlarni kiriting (masalan, qachon va qayerda videoni olganingiz, kimlar ishtirok etganligi, va h.k.)"
+                            ></textarea>
+                        </div>
+                        
+                        <!-- Category Selection -->
+                        <div class="relative">
+                            <label class="block text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-tag mr-2 text-neon-red"></i>Qayerda  olinganligi
+                            </label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="category" value="street" class="hidden peer" checked>
+                                    <div class="w-4 h-4 border-2 border-gray-600 rounded-full peer-checked:border-neon-red flex items-center justify-center">
+                                        <div class="w-2 h-2 bg-neon-red rounded-full hidden peer-checked:block"></div>
+                                    </div>
+                                    <span class="text-gray-300 peer-checked:text-neon-red">Ko'cha</span>
+                                </label>
+                                
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="category" value="automotive" class="hidden peer">
+                                    <div class="w-4 h-4 border-2 border-gray-600 rounded-full peer-checked:border-neon-red flex items-center justify-center">
+                                        <div class="w-2 h-2 bg-neon-red rounded-full hidden peer-checked:block"></div>
+                                    </div>
+                                    <span class="text-gray-300 peer-checked:text-neon-red">Avtomobilda</span>
+                                </label>
+                                
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="category" value="urban" class="hidden peer">
+                                    <div class="w-4 h-4 border-2 border-gray-600 rounded-full peer-checked:border-neon-blue flex items-center justify-center">
+                                        <div class="w-2 h-2 bg-neon-blue rounded-full hidden peer-checked:block"></div>
+                                    </div>
+                                    <span class="text-gray-300 peer-checked:text-neon-blue">Avtoturargohda</span>
+                                </label>
+                                
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="category" value="documentary" class="hidden peer">
+                                    <div class="w-4 h-4 border-2 border-gray-600 rounded-full peer-checked:border-neon-blue flex items-center justify-center">
+                                        <div class="w-2 h-2 bg-neon-blue rounded-full hidden peer-checked:block"></div>
+                                    </div>
+                                    <span class="text-gray-300 peer-checked:text-neon-blue">Bulvarda</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="pt-6">
+                            <button 
+                                type="submit"
+                                class="magnetic-btn w-full py-4 bg-gradient-to-r from-neon-red to-neon-blue rounded-lg font-bold text-lg hover:shadow-2xl hover:shadow-neon-red/40 transition-all duration-300 relative overflow-hidden group"
+                                id="submit-btn"
+                            >
+                                <span class="relative z-10">
+                                    <i class="fas fa-paper-plane mr-2"></i>Yuboring
+                                </span>
+                                <div class="absolute inset-0 bg-gradient-to-r from-neon-blue to-neon-red opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            </button>
+                        </div>
+                        
+                        <!-- Form Status -->
+                        <div id="form-status" class="hidden p-4 rounded-lg text-center"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 relative">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <!-- About Content -->
+                        <div class="blur-reveal">
+                            <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-6">
+                                <span class="bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent">
+                                   Biz maqsadimiz
+                                </span>
+                            </h2>
+                            <p class="text-gray-300 text-lg mb-6">
+                                Bizning maqsadimiz - shahar hayotining haqiqiy va kino sifatida hujjatlashtirilgan tasvirlarini taqdim etish orqali global jamoani birlashtirish. Biz avtomobil madaniyati, ko'cha hujjatlari
+                            </p>
+                            <p class="text-gray-400 mb-8">
+                               Mashinalar haqida ham videolar chiqarish ularni yanada tanitish 
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-shield-alt text-neon-red mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-1">Etik Hujjatlashtirish</h4>
+                                        <p class="text-gray-400 text-sm">Biz barcha hujjatlashtirish harakatlari uchun xavfsizlik, qonuniylilik va respektini ustav qilamiz.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-film text-neon-blue mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-1">Video Sifati</h4>
+                                        <p class="text-gray-400 text-sm">Biz professional sifatdagi videolarni yaratish uchun eng yaxshi usullarni qo'llaymiz.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-globe text-neon-red mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-1">Global Coverage</h4>
+                                        <p class="text-gray-400 text-sm">Biz barcha dunyo shaharlari haqida hujjatlashtirish qilamiz.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="blur-reveal" style="animation-delay: 0.2s;">
+                            <div class="bg-urban-navy/60 backdrop-blur-md rounded-2xl border border-gray-800 p-8">
+                                <h3 class="font-orbitron text-2xl font-bold mb-8 text-center">Bizning Statistikamiz</h3>
+                                
+                                <div class="grid grid-cols-2 gap-6">
+                                    <div class="text-center">
+                                        <div class="text-5xl font-bold bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent mb-2">500+</div>
+                                        <div class="text-gray-400">Videolar soni</div>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <div class="text-5xl font-bold bg-gradient-to-r from-neon-blue to-neon-red bg-clip-text text-transparent mb-2">42</div>
+                                        <div class="text-gray-400">Hujjatlashtirilgan videolar soni</div>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <div class="text-5xl font-bold bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent mb-2">2.5M+</div>
+                                        <div class="text-gray-400">Umumiy Ko'rilgan Videolar</div>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <div class="text-5xl font-bold bg-gradient-to-r from-neon-blue to-neon-red bg-clip-text text-transparent mb-2">150+</div>
+                                        <div class="text-gray-400">Foydalanuvchilar</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8 pt-8 border-t border-gray-800">
+                                    <p class="text-gray-400 text-sm text-center">
+                                        <i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                                        Bizning maqsadimiz - shahar hayotining haqiqiy va kino sifatida hujjatlashtirilgan tasvirlarini taqdim etish orqali global jamoani birlashtirish. Biz avtomobil madaniyati, ko'cha hujjatlari va shahar hayotining haqiqiy tasvirlarini taqdim etishga sodiqmiz. Bizning videolarimiz qonuniy va etik me'yorlarga rioya qilgan holda yaratiladi, va biz har doim xavfsizlikni birinchi o'ringa qo'yamiz.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="relative border-t border-gray-800 bg-urban-black/90">
+            <div class="container mx-auto px-4 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Brand -->
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-neon-red to-neon-blue rounded-lg flex items-center justify-center">
+                                <i class="fas fa-video text-white text-lg"></i>
+                            </div>
+                            <span class="font-orbitron text-xl font-bold bg-gradient-to-r from-neon-red to-neon-blue bg-clip-text text-transparent">
+                                O P E R
+                            </span>
+                        </div>
+                        <p class="text-gray-400 text-sm">
+                            Cinematic urban documentation since 2026. Professional, authentic, unfiltered.
+                        </p>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="font-orbitron text-lg font-bold mb-4 text-white">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-400 hover:text-neon-red transition-colors duration-300">Home</a></li>
+                            <li><a href="#videos" class="text-gray-400 hover:text-neon-red transition-colors duration-300">Videos</a></li>
+                            <li><a href="#submit" class="text-gray-400 hover:text-neon-blue transition-colors duration-300">Submit</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-neon-blue transition-colors duration-300">About</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Legal -->
+                    <div>
+                        <h4 class="font-orbitron text-lg font-bold mb-4 text-white">Legal</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-neon-red transition-colors duration-300">Privacy Policy</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-neon-red transition-colors duration-300">Terms of Service</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-neon-blue transition-colors duration-300">Content Guidelines</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-neon-blue transition-colors duration-300">Safety Standards</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Social -->
+                    <div>
+                        <h4 class="font-orbitron text-lg font-bold mb-4 text-white">Connect</h4>
+                        <div class="flex space-x-4 mb-6">
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-neon-red transition-colors duration-300">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-neon-blue transition-colors duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-neon-red transition-colors duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-neon-blue transition-colors duration-300">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                        </div>
+                        <p class="text-gray-400 text-sm">
+                            For submissions: <span class="text-neon-red">submissions@urbanautomedia.com</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="mt-12 pt-8 border-t border-gray-800 text-center">
+                    <p class="text-gray-500 text-sm">
+                        © 2024 Urban Auto Media. All rights reserved. | 
+                        <span class="text-neon-blue">Documenting reality, not glorifying illegal activity.</span>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="relative w-full max-w-6xl bg-urban-navy rounded-2xl overflow-hidden border border-gray-700">
+            <button id="close-modal" class="absolute top-4 right-4 z-10 w-10 h-10 bg-black/70 rounded-full flex items-center justify-center hover:bg-neon-red transition-colors duration-300">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="p-8">
+                <div class="aspect-video bg-black rounded-lg overflow-hidden mb-6">
+                    <!-- Video player would go here -->
+                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-urban-black to-gray-900">
+                        <i class="fas fa-play text-6xl text-neon-red opacity-50"></i>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h3 class="font-orbitron text-2xl font-bold mb-2">Video Title</h3>
+                    <p class="text-gray-400 mb-4">Video description will appear here</p>
+                    <div class="flex justify-center space-x-4 text-sm text-gray-500">
+                        <span><i class="fas fa-calendar mr-1"></i> Published: --/--/----</span>
+                        <span><i class="fas fa-eye mr-1"></i> Views: --</span>
+                        <span><i class="fas fa-clock mr-1"></i> Duration: --:--</span>
+                        <!-- VIDEO MODAL -->
+<div id="videoModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50">
+    
+    <div class="relative w-11/12 md:w-3/4 lg:w-1/2">
+        
+        <!-- Close button -->
+        <button onclick="closeVideo()" 
+            class="absolute -top-10 right-0 text-white text-3xl hover:text-red-500">
+            &times;
+        </button>
+
+        <video id="modalVideo" controls class="w-full rounded-lg">
+            <source src="Screen Recording 2026-02-11 171937.mp4" type="video/mp4">
+        </video>
+
+        
+
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast -->
+    <div id="confirmation-toast" class="fixed bottom-8 right-8 z-50 hidden">
+        <div class="bg-gradient-to-r from-neon-red to-neon-blue rounded-lg p-4 shadow-2xl animate-camera-shake">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-check-circle text-2xl text-white"></i>
+                <div>
+                    <p class="font-bold text-white">Submission Successful!</p>
+                    <p class="text-white/80 text-sm">Your footage has been submitted for review.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data
+        const videoData = [
+            {
+                "id": 1,
+                "title": "Tokyo Midnight Run",
+                "description": "Documenting the underground car culture in Shibuya's backstreets",
+                "views": "42.5K",
+                "duration": "24:18",
+                "date": "2 weeks ago",
+                "image": "https://picsum.photos/400/225?random=2"
+            },
+            {
+                "id": 2,
+                "title": "Berlin Underground",
+                "description": "Exploring abandoned industrial sites and urban decay",
+                "views": "31.2K",
+                "duration": "18:42",
+                "date": "1 month ago",
+                "image": "https://picsum.photos/400/225?random=3"
+            },
+            {
+                "id": 3,
+                "title": "NYC After Dark",
+                "description": "The city that never sleeps - captured through cinematic lens",
+                "views": "58.7K",
+                "duration": "32:15",
+                "date": "3 days ago",
+                "image": "https://picsum.photos/400/225?random=4"
+            },
+            {
+                "id": 4,
+                "title": "London's Modified Scene",
+                "description": "Documenting the UK's car modification culture",
+                "views": "25.4K",
+                "duration": "27:33",
+                "date": "2 weeks ago",
+                "image": "https://picsum.photos/400/225?random=5"
+            },
+            {
+                "id": 5,
+                "title": "Dubai Gold Coast",
+                "description": "Supercars and luxury automotive culture in the desert",
+                "views": "37.9K",
+                "duration": "21:47",
+                "date": "1 week ago",
+                "image": "https://picsum.photos/400/225?random=6"
+            },
+            {
+                "id": 6,
+                "title": "Mount Haruna Touge",
+                "description": "The legendary mountain pass that inspired Initial D",
+                "views": "45.1K",
+                "duration": "29:52",
+                "date": "3 days ago",
+                "image": "https://picsum.photos/400/225?random=7"
+            }
+        ];
+
+        // Telegram Bot Configuration (Replace with actual bot token)
+        const TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
+        const TELEGRAM_CHAT_ID = "YOUR_CHAT_ID_HERE";
+
+        // DOM Elements
+        const videoModal = document.getElementById("video-modal");
+        const closeModal = document.getElementById("close-modal");
+        const videoCards = document.querySelectorAll(".video-card");
+        const submissionForm = document.getElementById("submission-form");
+        const submitBtn = document.getElementById("submit-btn");
+        const formStatus = document.getElementById("form-status");
+        const confirmationToast = document.getElementById("confirmation-toast");
+
+        // Initialize particles
+        function initParticles() {
+            const container = document.getElementById("particles-container");
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement("div");
+                particle.className = "absolute rounded-full";
+                
+                // Random size between 1-3px
+                const size = Math.random() * 2 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random color (red or blue tint)
+                const colors = ["rgba(255, 0, 34, 0.3)", "rgba(0, 102, 255, 0.3)"];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random animation
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Ripple effect for buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+            circle.style.animation = "ripple 0.6s linear";
+            
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+            
+            button.appendChild(circle);
+        }
+
+        // Magnetic button effect
+        function initMagneticButtons() {
+            const buttons = document.querySelectorAll(".magnetic-btn");
+            
+            buttons.forEach(button => {
+                button.addEventListener("mousemove", (e) => {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const deltaX = (x - centerX) / centerX;
+                    const deltaY = (y - centerY) / centerY;
+                    
+                    const strength = 10;
+                    button.style.transform = `translate(${deltaX * strength}px, ${deltaY * strength}px) scale(1.05)`;
+                });
+                
+                button.addEventListener("mouseleave", () => {
+                    button.style.transform = "translate(0, 0) scale(1)";
+                });
+                
+                // Add ripple effect
+                button.addEventListener("click", createRipple);
+            });
+        }
+
+        // Scroll reveal animation
+        function initScrollReveal() {
+            const revealElements = document.querySelectorAll(".blur-reveal");
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // Video modal functionality
+        function initVideoModal() {
+            videoCards.forEach(card => {
+                card.addEventListener("click", () => {
+                    // Add camera shake effect
+                    document.body.style.animation = "cameraShake 0.5s ease-in-out";
+                    setTimeout(() => {
+                        document.body.style.animation = "";
+                    }, 500);
+                    
+                    // Show modal
+                    videoModal.classList.remove("hidden");
+                    videoModal.classList.add("flex");
+                    
+                    // Prevent body scroll
+                    document.body.style.overflow = "hidden";
+                });
+            });
+            
+            // Close modal
+            closeModal.addEventListener("click", () => {
+                videoModal.classList.remove("flex");
+                videoModal.classList.add("hidden");
+                document.body.style.overflow = "";
+            });
+            
+            // Close on background click
+            videoModal.addEventListener("click", (e) => {
+                if (e.target === videoModal) {
+                    videoModal.classList.remove("flex");
+                    videoModal.classList.add("hidden");
+                    document.body.style.overflow = "";
+                }
+            });
+            
+            // Close on Escape key
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && videoModal.classList.contains("flex")) {
+                    videoModal.classList.remove("flex");
+                    videoModal.classList.add("hidden");
+                    document.body.style.overflow = "";
+                }
+            });
+        }
+
+        // Form submission to Telegram
+        async function submitToTelegram(formData) {
+            // In a real implementation, this would send to your Telegram bot
+            // For demo purposes, we'll simulate the API call
+            
+            const message = `
+New Footage Submission:
+            
+Name: ${formData.name}
+Email: ${formData.email}
+Video Link: ${formData.video_link}
+Category: ${formData.category}
+            
+Message:
+${formData.message}
+            `.trim();
+            
+            // Simulate API delay
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    console.log("Telegram message:", message);
+                    resolve(true);
+                }, 1500);
+            });
+        }
+
+        // Form submission handler
+        function initFormSubmission() {
+            submissionForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                
+                // Disable submit button
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Submitting...';
+                
+                // Get form data
+                const formData = {
+                    name: submissionForm.name.value,
+                    email: submissionForm.email.value,
+                    video_link: submissionForm.video_link.value,
+                    message: submissionForm.message.value,
+                    category: submissionForm.category.value
+                };
+                
+                try {
+                    // Submit to Telegram (simulated)
+                    await submitToTelegram(formData);
+                    
+                    // Show success toast
+                    confirmationToast.classList.remove("hidden");
+                    confirmationToast.classList.add("flex");
+                    
+                    // Reset form
+                    submissionForm.reset();
+                    
+                    // Hide toast after 5 seconds
+                    setTimeout(() => {
+                        confirmationToast.classList.remove("flex");
+                        confirmationToast.classList.add("hidden");
+                    }, 5000);
+                    
+                } catch (error) {
+                    // Show error message
+                    formStatus.className = "bg-red-900/50 border border-red-700 p-4 rounded-lg text-center";
+                    formStatus.innerHTML = `
+                        <i class="fas fa-exclamation-triangle text-red-400 text-xl mb-2 block"></i>
+                        <p class="text-white font-medium">Submission failed</p>
+                        <p class="text-red-300 text-sm mt-1">Please try again or contact support</p>
+                    `;
+                    formStatus.classList.remove("hidden");
+                } finally {
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Submit Footage';
+                    
+                    // Hide status after 5 seconds
+                    setTimeout(() => {
+                        formStatus.classList.add("hidden");
+                    }, 5000);
+                }
+            });
+        }
+
+        // Smooth scroll for anchor links
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute("href");
+                    if (targetId === "#") return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        }
+
+        // Mobile menu toggle
+        function initMobileMenu() {
+            const mobileMenuBtn = document.querySelector("button.md\\:hidden");
+            const navLinks = document.querySelector(".hidden.md\\:flex");
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener("click", () => {
+                    navLinks.classList.toggle("hidden");
+                    navLinks.classList.toggle("flex");
+                    navLinks.classList.toggle("flex-col");
+                    navLinks.classList.toggle("absolute");
+                    navLinks.classList.toggle("top-full");
+                    navLinks.classList.toggle("left-0");
+                    navLinks.classList.toggle("right-0");
+                    navLinks.classList.toggle("bg-urban-black");
+                    navLinks.classList.toggle("p-4");
+                    navLinks.classList.toggle("space-y-4");
+                    navLinks.classList.toggle("border-t");
+                    navLinks.classList.toggle("border-gray-800");
+                });
+            }
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener("DOMContentLoaded", () => {
+            initParticles();
+            initMagneticButtons();
+            initScrollReveal();
+            initVideoModal();
+            initFormSubmission();
+            initSmoothScroll();
+            initMobileMenu();
+            
+            // Add ripple effect to all buttons
+            document.querySelectorAll("button").forEach(button => {
+                button.addEventListener("click", createRipple);
+            });
+            
+            // Prevent default behavior for all anchor tags
+            document.querySelectorAll("a").forEach(anchor => {
+                anchor.addEventListener("click", function(e) {
+                    if (this.getAttribute("href") && this.getAttribute("href").startsWith("#")) {
+                        // Allow smooth scroll for anchor links
+                        return;
+                    }
+                    e.preventDefault();
+                    // In a real implementation, you would handle navigation here
+                    console.log("Navigation prevented for:", this.getAttribute("href"));
+                });
+            });
+            
+            // Performance optimization: Lazy load images
+            const images = document.querySelectorAll("img");
+            images.forEach(img => {
+                img.loading = "lazy";
+            });
+        });
+
+        // Handle window resize for responsive adjustments
+        window.addEventListener("resize", () => {
+            // Re-initialize particles on resize
+            const particlesContainer = document.getElementById("particles-container");
+            particlesContainer.innerHTML = "";
+            initParticles();
+        });
+    </script>
+</body>
+</html>
